@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+    <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#ec7956"/><stop offset="1" stop-color="#ffe3a1"/></linearGradient>
+    <clipPath id="edge"><rect x="2" y="2" width="124" height="124" rx="31"/></clipPath></defs>
+    <g clip-path="url(#edge)"><path fill="url(#sky)" d="M0 0H128V128H0Z"/>
+    <circle fill="#fff4c0" cx="92" cy="32" r="20"/>
+    <path fill="#e98a65" d="M-2 60L24 39L72 69L110 37L130 48V81H0Z"/>
+    <path fill="#22555b" d="M0 46Q26 51 48 72Q99 67 128 49V128H0Z"/>
+    <path fill="#308386" d="M0 74H130V130H0Z"/>
+    <path fill="#ffdf93" d="M11 74H63L53 78H26Z M79 74H122L92 78H82Z M8 85H29L24 88H11ZM90 86H125L119 90H86Z"/>
+    <path stroke="#fffaf1" stroke-width="12" stroke-linecap="round" fill="none" d="M54 107Q90 120 101 106Q105 100 100 98"/>
+    <path fill="#fffaf1" d="M46 70Q37 63 41 48L40 33Q48 35 54 42Q60 41 65 42Q70 35 78 33L77 48Q82 63 72 70Q86 86 81 104Q78 116 58 115Q30 114 34 95Q35 82 46 70Z"/><path fill="#dae8de" d="M65 72Q83 84 75 106Q70 112 62 114Q88 116 81 91Q79 80 72 70ZM43 39L44 48L50 44Z"/>
+    <path fill="#cf5941" d="M42 68Q58 74 76 68L78 75Q59 82 40 75ZM73 74Q88 77 97 68L103 75Q90 85 73 78Z"/></g></svg>
