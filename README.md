@@ -40,6 +40,10 @@ Double-click the white cat at sunset in the system tray to bring back the contro
 - **Portable:** No installer. Settings live in `%LocalAppData%\FourSeasonsLake\view.ini`; to uninstall, turn off sign-in start, quit from the tray, then delete the app and that settings folder.
 - **Privacy:** Works fully offline. Your music and playlist stay on your computer.
 
+## License
+
+Source code is MIT licensed. The scene illustrations, promotional covers, icon and animated white-cat assets are © 2026 godxneo, all rights reserved; they are included for building and personal use, and may not be redistributed or used in other products without permission. See [LICENSE](LICENSE).
+
 ## Build from source
 
 On Windows with the .NET Framework C# compiler, run `.\build.ps1 -Test -Publish` from the repository root. The normal build embeds `assets/companion.bin`.
@@ -74,6 +78,8 @@ On Windows with the .NET Framework C# compiler, run `.\build.ps1 -Test -Publish`
 
 界面语言：简体中文、繁體中文、English、日本語、한국어、Español。六个画面依次是初芽（3月）、春樱（4–5月）、夏蝉（6–8月）、秋枫（9–10月）、落叶（11月）、冬雪（12–2月）。
 
+**授权：** 源代码采用 MIT 许可证。六景插画、宣传封面、图标和白猫动画素材 © 2026 godxneo，保留所有权利；素材随仓库提供仅供构建和个人使用，未经许可不得再分发或用于其他产品。详见 [LICENSE](LICENSE)。
+
 从源码构建：在有 .NET Framework C# 编译器的 Windows 上，于仓库根目录运行 `.\build.ps1 -Test -Publish`。普通构建会嵌入 `assets/companion.bin`。
 
 ---
@@ -85,3 +91,5 @@ On Windows with the .NET Framework C# compiler, run `.\build.ps1 -Test -Publish`
 [最新版をダウンロード](https://github.com/godxneo/PurrSeasons/releases/latest)
 
 Windows 10 / 11 と .NET Framework 4.8 以降が必要です。ZIP を解凍して `猫见四季.exe` を開いてください。未署名ビルドのため、SmartScreen が出たら「詳細情報 → 実行」を選んでください。
+
+ライセンス：ソースコードは MIT ライセンスです。風景イラスト、宣伝カバー、アイコン、白猫アニメーション素材は © 2026 godxneo、無断転載・他製品への利用は禁止です。詳しくは [LICENSE](LICENSE) をご覧ください。
