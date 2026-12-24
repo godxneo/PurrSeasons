@@ -1,6 +1,8 @@
 # PurrSeasons | 猫见四季
 
-![PurrSeasons cover](assets/PurrSeasons-cover.png)
+![PurrSeasons cover](assets/PurrSeasons-cover.jpg)
+
+![Six seasons of the same lake](assets/PurrSeasons-six-seasons.gif)
 
 Watch a white cat follow the seasons across six views of the same lake. Pin a calendar to your wallpaper, or play your own music while the cat strolls by.
 
@@ -8,7 +10,7 @@ Watch a white cat follow the seasons across six views of the same lake. Pin a ca
 
 Watch a white cat chase cherry petals in spring and maple leaves in fall. Six illustrated views bring the same lakeside scene to your Windows desktop throughout the year. The six views are Early buds (March), Cherry blossom (April–May), Summer cicadas (June–August), Autumn maples (September–October), Falling leaves (November) and Winter snow (December–February).
 
-**Follow the seasons:** Let the scene follow your local calendar or keep a favorite view. You can switch seasons in Settings if you live in the Southern Hemisphere.
+**Follow the seasons:** Let the scene follow your local calendar or keep a favorite view. The hemisphere is detected from your system region automatically, so seasons are right in both hemispheres.
 
 **Meet the lakeside cat:** In Calm mode the cat strolls along the shore, then rests under the tree. Choose Sit or Hide when you need a quieter desktop.
 
@@ -26,7 +28,7 @@ Windows 10 or 11 with .NET Framework 4.8 or later.
 
 ## Quick start
 
-Extract the Windows ZIP and open `猫见四季.exe`. The build is unsigned; verify the source before running it. If Windows SmartScreen appears, choose More info → Run anyway. SHA-256 of `猫见四季.exe` in v1.3.1: `C0748569F76E789EA8A48945C8F6B3466CD20555E9A5F7DC7C7F9B5E058F4CA0`.
+Extract the Windows ZIP and open `猫见四季.exe`. The build is unsigned; verify the source before running it. If Windows SmartScreen appears, choose More info → Run anyway. SHA-256 of `猫见四季.exe` in v1.4.0: `892303D0A1F5EFFCFDA4062036B0AD845D6F8D9E6A46D4193A3853686F2672A2`.
 
 Choose a view with keys 1–6, or press A to follow the seasons. Press W to set the wallpaper.
 
@@ -35,6 +37,7 @@ Double-click the white cat at sunset in the system tray to bring back the contro
 ## Good to know
 
 - **Multiple monitors:** Each display gets its own wallpaper surface, under the desktop icons.
+- **Diagnostics:** Right-click the tray icon to copy diagnostics for a bug report, or check for updates manually. The app itself stays fully offline.
 - **Performance:** Animation pauses on displays covered by a fullscreen app. Eco mode and running on battery lower the frame rate.
 - **Start at sign-in:** Optional and off by default; enable "At sign-in" in the controls if you want the wallpaper back after signing in.
 - **Portable:** No installer. Settings live in `%LocalAppData%\FourSeasonsLake\view.ini`; to uninstall, turn off sign-in start, quit from the tray, then delete the app and that settings folder.
@@ -52,11 +55,11 @@ On Windows with the .NET Framework C# compiler, run `.\build.ps1 -Test -Publish`
 
 ## 中文
 
-![猫见四季中文宣传封面](assets/猫见四季-横版封面.png)
+![猫见四季中文宣传封面](assets/PurrSeasons-cover-zh.jpg)
 
 桌面有四季，湖边有只猫。春天追花瓣，秋天扑枫叶。把同一片湖的六种风景放上 Windows 桌面，看看白猫今天走到了哪里。
 
-**跟着日历换季：** 按本地日期自动换景，也可以把喜欢的季节留下来。南半球用户可以在设置中切换季节。
+**跟着日历换季：** 按本地日期自动换景，也可以把喜欢的季节留下来。南北半球按系统地区自动判断，季节自动对齐，无需手动切换。
 
 **让白猫自在走动：** 悠闲模式下，白猫沿岸走一圈，再回树下休息。专心工作时，可以让它静坐或隐藏。
 
