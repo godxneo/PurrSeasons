@@ -74,6 +74,18 @@ namespace Lakeside
             Item(menu,"下一首",delegate { if(View.Player.Count>0) View.Player.Next(); });
             Item(menu,"切换环境音",View.ToggleSound);
             menu.Items.Add(new Forms.ToolStripSeparator());
+            Item(menu,"检查更新",delegate {
+                try { System.Diagnostics.Process.Start("https://github.com/godxneo/PurrSeasons/releases/latest"); }
+                catch(Exception ex) { Diagnostics.Log("update check failed: "+ex.GetType().Name); }
+            });
+            Item(menu,"复制诊断信息",delegate {
+                try
+                {
+                    Forms.Clipboard.SetText(Diagnostics.Summary());
+                    tray.ShowBalloonTip(3000,Title,Words.T("诊断信息已复制，可粘贴到反馈中。"),Forms.ToolTipIcon.Info);
+                }
+                catch(Exception ex) { Diagnostics.Log("copy diagnostics failed: "+ex.GetType().Name); }
+            });
             Item(menu,"停用壁纸",delegate { if(deskLayer!=null) ToggleWallpaper(); });
             Item(menu,"退出",Close);
             trayImage=Drawing.Icon.ExtractAssociatedIcon(Forms.Application.ExecutablePath);
@@ -131,6 +143,7 @@ namespace Lakeside
             {
                 deskLayer=new Desktop();
                 deskLayer.Start(View);
+                Diagnostics.Log("wallpaper on: "+deskLayer.Layout);
                 RegisterTray();
                 UpdateButtons();
                 if(collapse)
@@ -144,6 +157,7 @@ namespace Lakeside
             }
             catch(Exception ex)
             {
+                Diagnostics.Log("wallpaper failed: "+ex.GetType().Name+" "+ex.Message+" ("+ex.HResult.ToString("X8")+")");
                 DesktopError=ex.Message;
                 RemoveDesktop(); UpdateButtons(); ReturnToWindow();
                 if(settingsFile!=null)
@@ -184,6 +198,7 @@ namespace Lakeside
                 {
                     if(!deskLayer.Inspect())
                     {
+                        Diagnostics.Log("desktop layer changed; remounting");
                         deskLayer.Dispose();
                         deskLayer=new Desktop();
                         deskLayer.Start(View);

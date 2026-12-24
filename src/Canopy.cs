@@ -1,3 +1,5 @@
+// EXPERIMENTAL: tree-canopy sway prototype. Excluded from the build in
+// build.ps1; kept for reference. Do not ship without re-testing.
 using System;
 using System.Windows;
 using System.Windows.Controls;

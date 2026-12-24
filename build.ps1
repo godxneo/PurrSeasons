@@ -1,4 +1,4 @@
-param([switch]$Test,[switch]$Publish)
+param([switch]$Test,[switch]$Publish,[string]$Version='1.3.1')
 $ErrorActionPreference='Stop'
 $fx = Join-Path $env:WINDIR 'Microsoft.NET/Framework64/v4.0.30319'
 $csc = Join-Path $fx 'csc.exe'
@@ -27,14 +27,17 @@ try {
     }
     if ($Publish) {
         if (!$Test) { throw '发布需同时指定 -Test' }
-        $folder = '../deliveries/season-window-1.3.1'
+        $folder = Join-Path $PSScriptRoot "dist/PurrSeasons-$Version"
         New-Item -ItemType Directory -Path $folder -Force | Out-Null
         $dst = Join-Path $folder '猫见四季.exe'
         Copy-Item -LiteralPath build/Lakeside.exe -Destination $dst
         $hash = (Get-FileHash -LiteralPath $dst).Hash
         if ($hash -ne (Get-FileHash build/Lakeside.exe).Hash) { throw '交付副本不一致' }
         "$hash  猫见四季.exe" | Set-Content -LiteralPath "$dst.sha256" -Encoding utf8
-        Get-Item -LiteralPath $dst
+        $zip = Join-Path $PSScriptRoot "dist/PurrSeasons-v$Version-Windows.zip"
+        if (Test-Path $zip) { Remove-Item $zip }
+        Compress-Archive -LiteralPath $dst -DestinationPath $zip
+        Get-Item -LiteralPath $dst, $zip
     }
 } finally {
     Pop-Location

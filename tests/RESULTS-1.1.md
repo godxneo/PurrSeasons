@@ -1,6 +1,6 @@
 # 四时湖畔 1.1 · Windows 验收
 
-2026-12-21 · [独立应用](../../deliveries/season-window-1.1/四时湖畔.exe) · [视频](../../deliveries/season-window-1.1/四时湖畔预览.mp4) · [各语言界面](../../deliveries/season-window-1.1/六种语言.png) · [月历壁纸](../../deliveries/season-window-1.1/壁纸月历.png)
+2026-12-21 · 独立应用 · 视频 · 各语言界面 · 月历壁纸
 
 ## 本机验证
 
@@ -18,7 +18,7 @@ Windows 11 26H2，系统内部版本 26300.10253，PowerShell 7 与系统 .NET F
 
 - 当前双屏识别为 raised 模式，程序报告的视图尺寸为 2194 × 1371 和 3440 × 1440。使用程序自身窗口层级与渲染状态检查，未记录私人桌面。操作入口在托盘和控制窗口，底层月历只读。取消固定另在六种语言的视图检查中验证。
 - 通过六种语言的布局拼图检查月历、空歌单和设置面板。语言识别涵盖香港繁中、西语地区及英文回退，未做母语用户评审。简繁中文节气以东八区日历计算，用[香港天文台公历与农历对照表](https://www.hko.gov.hk/tc/gts/time/conversion.htm)对应的 2024 至 2028 年节气日期作回归样本。南半球只切换季节和模拟天气，不改日期或农历。
-- 对照[调研和建议](../../research/四时湖畔-市场调研-2026-12-21.md)，本轮优先落实桌面可用性、低干扰、语言、月历、昼夜变化和独立音乐。桌面实现参考 [Windows 窗口关系](https://learn.microsoft.com/en-us/windows/win32/winmsg/window-features)及 [Lively 的桌面兼容性问题记录](https://github.com/lively-community/lively/issues/2074)。资源管理器内部窗口结构有版本差异。挂载失败时保留控制窗口。
+- 对照调研和建议，本轮优先落实桌面可用性、低干扰、语言、月历、昼夜变化和独立音乐。桌面实现参考 [Windows 窗口关系](https://learn.microsoft.com/en-us/windows/win32/winmsg/window-features)及 [Lively 的桌面兼容性问题记录](https://github.com/lively-community/lively/issues/2074)。资源管理器内部窗口结构有版本差异。挂载失败时保留控制窗口。
 
 ## 复测
 

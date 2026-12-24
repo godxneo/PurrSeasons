@@ -212,7 +212,6 @@
                 </Grid>
                 <Grid Margin="0,1,0,6">
                     <TextBlock Text="光线" FontSize="13" Foreground="#55756F" VerticalAlignment="Center"/>
-                    <CheckBox x:Name="South" HorizontalAlignment="Right" VerticalContentAlignment="Center" Cursor="Hand" FontSize="13" Foreground="#42665F" Content="南半球季节" ToolTip="自动模式和月历预览都将按南半球季节显示"/>
                 </Grid>
                 <Border CornerRadius="18" Background="#E8EFE9">
                     <UniformGrid Rows="1" x:Name="LightModes" Margin="3"/>

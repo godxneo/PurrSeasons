@@ -16,6 +16,8 @@ namespace Lakeside
     {
         internal LakeView View { get; private set; }
         readonly string settingsFile;
+        readonly bool firstRun;
+        internal bool SuppressGuide;
         readonly Soundscape sound;
         readonly DispatcherTimer timer=new DispatcherTimer(DispatcherPriority.Background);
         readonly Stopwatch watch=new Stopwatch();
@@ -41,6 +43,7 @@ namespace Lakeside
             Width=w; Height=w*.5625;
             WindowStartupLocation=WindowStartupLocation.CenterScreen;
             settingsFile=file;
+            firstRun=file!=null && !System.IO.File.Exists(file);
             var settings=Preferences.Read(file);
             sound=new Soundscape();
             InstallView(settings);
@@ -50,6 +53,12 @@ namespace Lakeside
             PreviewMouseMove+=Move;
             PreviewMouseRightButtonDown+=delegate { View.Open(!View.Popup); Wake(); };
             Loaded+=delegate {
+                if(firstRun && !SuppressGuide && !View.Settings.Guide)
+                {
+                    View.Settings.Guide=true;
+                    View.Settings.Save(settingsFile);
+                    MessageBox.Show(this,Words.T("欢迎来到湖边。按 W 把风景设为壁纸，之后双击系统托盘里的白猫图标就能找回控制窗口。按 C 看月历，按 L 放自己的音乐，右键托盘图标可以停用壁纸或退出。"),Title);
+                }
                 watch.Start(); Wake(); Changed();
                 timer.Tick+=Update;
                 timer.Start();
@@ -301,7 +310,9 @@ namespace Lakeside
         [STAThread]
         static void Main(string[] args)
         {
-            bool fresh;
+            Diagnostics.Enabled=true;
+            Diagnostics.Log("start version="+Diagnostics.Version+" args="+string.Join(" ",args));
+                bool fresh;
             using(var signal=new System.Threading.EventWaitHandle(false,System.Threading.EventResetMode.AutoReset,
                 @"Local\FourSeasonsLake.Open.13",out fresh))
             {
@@ -313,6 +324,7 @@ namespace Lakeside
                 bool desktop=args.Length==1 && args[0]=="--wallpaper";
                 if(desktop)
                 {
+                    win.SuppressGuide=true;
                     win.ShowActivated=false;
                     win.Opacity=0;
                     win.ContentRendered+=OnReady;

@@ -26,6 +26,18 @@ namespace Lakeside
                 case "绿阴深处，一树蝉鸣": return Lang.Pick(zh, "綠蔭深處，一樹蟬鳴", "Cicadas sing in deep shade", "木陰の奥に、蝉しぐれ", "짙은 그늘에 매미 소리 가득", "Cigarras bajo la sombra");
                 case "夕照染枫，秋水含光": return Lang.Pick(zh, "夕照染楓，秋水含光", "Red maples, a lake of gold", "夕映えの紅葉、水面に光る", "노을에 물든 단풍, 빛나는 호수", "Arces rojos, lago de oro");
                 case "风吹叶落，远山向晚": return Lang.Pick(zh, "風吹葉落，遠山向晚", "Leaves fall, the hills fade", "葉は舞い、遠い山に暮色", "낙엽이 지고 먼 산에 저녁이 든다", "Caen hojas, se apaga el monte");
+                case "平安夜，湖边灯火暖": return Lang.Pick(zh, "平安夜，湖邊燈火暖", "Christmas Eve, warm lights on the lake", "聖夜、湖辺に灯り", "크리스마스이브, 호숫가 불빛", "Nochebuena junto al lago");
+                case "圣诞雪，猫围红围巾": return Lang.Pick(zh, "聖誕雪，貓圍紅圍巾", "Christmas snow, a cat in a red scarf", "聖誕の雪、赤いマフラーの猫", "크리스마스 눈, 빨간 목도리의 고양이", "Navidad, gato de bufanda roja");
+                case "新年始，湖光又一春": return Lang.Pick(zh, "新年始，湖光又一春", "A new year, spring on the lake again", "新年、湖にまた春", "새해, 호수에 다시 봄", "Año nuevo junto al lago");
+                case "检查更新": return Lang.Pick(zh, "檢查更新", "Check for updates", "更新を確認", "업데이트 확인", "Buscar actualizaciones");
+                case "复制诊断信息": return Lang.Pick(zh, "複製診斷資訊", "Copy diagnostics", "診断情報をコピー", "진단 정보 복사", "Copiar diagnóstico");
+                case "诊断信息已复制，可粘贴到反馈中。": return Lang.Pick(zh, "診斷資訊已複製，可貼到回饋中。", "Diagnostics copied; paste them into your report.", "診断情報をコピーしました。", "진단 정보가 복사되었습니다.", "Diagnóstico copiado.");
+                case "欢迎来到湖边。按 W 把风景设为壁纸，之后双击系统托盘里的白猫图标就能找回控制窗口。按 C 看月历，按 L 放自己的音乐，右键托盘图标可以停用壁纸或退出。": return Lang.Pick(zh,
+                    "歡迎來到湖邊。按 W 把風景設為桌布，之後雙擊系統匣裡的白貓圖示就能找回控制視窗。按 C 看月曆，按 L 放自己的音樂，右鍵系統匣圖示可以停用桌布或結束。",
+                    "Welcome to the lakeside. Press W to set the scene as your wallpaper; afterwards, double-click the white-cat tray icon to bring back the controls. Press C for the calendar, L for your music, and right-click the tray icon to turn the wallpaper off or quit.",
+                    "湖畔へようこそ。Wキーで壁紙に設定できます。以後はトレイの白猫アイコンをダブルクリックすると操作画面が戻ります。Cで暦、Lで音楽、トレイアイコンの右クリックで壁紙の停止や終了ができます。",
+                    "호숫가에 오신 것을 환영합니다. W를 누르면 배경화면으로 설정됩니다. 이후에는 트레이의 흰 고양이 아이콘을 두 번 클릭하면 조작 창이 돌아옵니다. C는 달력, L은 음악, 트레이 아이콘 우클릭으로 배경화면을 끄거나 종료할 수 있습니다.",
+                    "Bienvenido al lago. Pulsa W para poner la escena como fondo; después, haz doble clic en el icono del gato blanco de la bandeja para recuperar los controles. Pulsa C para el calendario, L para tu música, y clic derecho en el icono para desactivar el fondo o salir.");
                 case "一湖暮色，雪落无声": return Lang.Pick(zh, "一湖暮色，雪落無聲", "Dusk settles, snow falls soft", "夕暮れの湖、雪は音もなく", "해 질 녘 호수에 소리 없는 눈", "Cae la tarde, nieva en calma");
 
                 // 主界面及快捷键

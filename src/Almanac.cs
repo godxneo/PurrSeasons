@@ -9,7 +9,7 @@ using System.Runtime.InteropServices;
 [assembly: AssemblyTitle("猫见四季")]
 [assembly: AssemblyDescription("四季动态壁纸、月历与本地音乐")]
 [assembly: AssemblyProduct("猫见四季")]
-[assembly: AssemblyVersion("1.3.1.0")]
+[assembly: AssemblyVersion("1.4.0.0")]
 [assembly: ComVisible(false)]
 
 namespace Lakeside
@@ -30,6 +30,64 @@ namespace Lakeside
         internal Scene Current { get; private set; }
         internal Mode Display { get; private set; }
         internal double Elapsed { get; private set; }
+
+        // Hemisphere follows the system region/time zone automatically;
+        // there is no manual toggle. Northern is the default.
+        static bool? systemSouth;
+        internal static bool SystemSouth()
+        {
+            if (systemSouth.HasValue) return systemSouth.Value;
+            string region = null;
+            try { region = System.Globalization.RegionInfo.CurrentRegion.TwoLetterISORegionName; }
+            catch (ArgumentException) { }
+            systemSouth = IsSouth(TimeZoneInfo.Local.Id, region);
+            return systemSouth.Value;
+        }
+        internal static bool IsSouth(string tzId, string region)
+        {
+            switch (tzId)
+            {
+                case "AUS Eastern Standard Time":
+                case "E. Australia Standard Time":
+                case "Cen. Australia Standard Time":
+                case "AUS Central Standard Time":
+                case "W. Australia Standard Time":
+                case "Tasmania Standard Time":
+                case "New Zealand Standard Time":
+                case "Chatham Islands Standard Time":
+                case "South Africa Standard Time":
+                case "Argentina Standard Time":
+                case "Chile Standard Time":
+                case "Peru Standard Time":
+                case "Uruguay Standard Time":
+                case "Paraguay Standard Time":
+                case "Bolivia Standard Time":
+                case "E. South America Standard Time":
+                case "Central Brazilian Standard Time":
+                case "SA Eastern Standard Time":
+                case "SA Western Standard Time":
+                case "Fiji Standard Time":
+                case "Tonga Standard Time":
+                    return true;
+            }
+            switch (region)
+            {
+                case "AU": case "NZ": case "ZA": case "AR": case "CL":
+                case "PE": case "UY": case "PY": case "BO": case "FJ": case "TO":
+                    return true;
+                default:
+                    return false;
+            }
+        }
+
+        // Holiday verse keys (translated in Words.cs); null on ordinary days.
+        internal static string HolidayVerse(DateTime d)
+        {
+            if (d.Month == 12 && d.Day == 24) return "平安夜，湖边灯火暖";
+            if (d.Month == 12 && d.Day == 25) return "圣诞雪，猫围红围巾";
+            if (d.Month == 1 && d.Day == 1) return "新年始，湖光又一春";
+            return null;
+        }
 
         internal static Scene Today(DateTime d, bool south = false)
         {
@@ -70,7 +128,7 @@ namespace Lakeside
 
     internal sealed class Preferences
     {
-        internal bool Clock = true, Sound, Motion = true, Pin, Verse, Eco, WallCalendar, South;
+        internal bool Clock = true, Sound, Motion = true, Pin, Verse, Eco, WallCalendar, South, Guide;
         internal int MonthX=-1, MonthY=-1;
         internal int Wind=2,Cat=2;
         internal int Volume = 24, Light, Weather, ClockX = -1, ClockY = -1, Language=-1;
@@ -113,6 +171,7 @@ namespace Lakeside
                         case "monthX": if(n>=0 && n<=1000) p.MonthX=n; break;
                         case "monthY": if(n>=0 && n<=1000) p.MonthY=n; break;
                         case "wallCalendar": p.WallCalendar=n==1; break;
+                        case "guide": p.Guide=n==1; break;
                     }
                 }
             }
@@ -137,7 +196,8 @@ namespace Lakeside
                     "volume=" + Volume, "pin=" + Convert.ToInt32(Pin),
                     "language=" + Language, "light=" + Light, "weather=" + Weather, "eco=" + Convert.ToInt32(Eco),
                     "verse=" + Convert.ToInt32(Verse), "clockX=" + ClockX, "clockY=" + ClockY,
-                    "monthX=" + MonthX, "monthY=" + MonthY, "wallCalendar=" + Convert.ToInt32(WallCalendar) });
+                    "monthX=" + MonthX, "monthY=" + MonthY, "wallCalendar=" + Convert.ToInt32(WallCalendar),
+                    "guide=" + Convert.ToInt32(Guide) });
             }
             catch (IOException) { }
             catch (UnauthorizedAccessException) { }

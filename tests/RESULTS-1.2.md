@@ -1,6 +1,6 @@
 # 四时湖畔 Windows 1.2 验收
 
-2026-12-21 · [单文件应用](../../deliveries/season-window-1.2/四时湖畔.exe) · [枝条演示](../../deliveries/season-window-1.2/四季树影.mp4) · [设置](../../deliveries/season-window-1.2/树枝摇曳设置.png)
+2026-12-21 · 单文件应用 · 枝条演示 · 设置
 
 ## 壁纸报错的原因及修复
 

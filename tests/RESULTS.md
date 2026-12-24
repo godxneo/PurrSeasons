@@ -1,6 +1,6 @@
 # 四时湖畔 1.0 · Windows 验收
 
-2026-12-21 · [应用](../../deliveries/season-window-1.0/四时湖畔.exe) · [预览](../../deliveries/season-window-1.0/四时湖畔预览.mp4) · [六景图](../../deliveries/season-window-1.0/六景.png)
+2026-12-21 · 应用 · 预览 · 六景图
 
 ## 电脑
 

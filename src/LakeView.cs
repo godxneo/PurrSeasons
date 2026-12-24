@@ -153,11 +153,6 @@ namespace Lakeside
             Button("ResetClock").Click+=delegate { Settings.ClockX=Settings.ClockY=-1; Settings.Clock=true; Refresh(); Reflow(); };
             Find<CheckBox>("VerseSwitch").Click+=delegate { Settings.Verse=!Settings.Verse; Refresh(); };
             Find<CheckBox>("Eco").Click+=delegate { Settings.Eco=!Settings.Eco; Refresh(); };
-            Find<CheckBox>("South").Click+=delegate {
-                Settings.South=Find<CheckBox>("South").IsChecked==true;
-                if(Year.Display==Mode.Calendar) Year.Select(Almanac.Today(minute,Settings.South),Mode.Calendar);
-                ApplyScene();
-            };
             var languages=Find<ComboBox>("Languages");
             languages.Items.Add(T("随系统"));
             foreach(var name in Lang.Names) languages.Items.Add(name);
@@ -191,7 +186,7 @@ namespace Lakeside
             foreach(string name in new[]{ "Auto","Play","Audio","Config","Full","Quit","Minimize","Mini","Dismiss","Songs","Calendar","Wallpaper" })
                 AutomationProperties.SetName(Button(name),Button(name).ToolTip.ToString());
             Root.SizeChanged+=delegate { Reflow(); };
-            Year.Select(settings.Display==Mode.Calendar?Almanac.Today(now,settings.South):settings.Picture,settings.Display);
+            Year.Select(settings.Display==Mode.Calendar?Almanac.Today(now,Almanac.SystemSouth()):settings.Picture,settings.Display);
             UpdateClock(now);
             ApplyScene();
         }
@@ -269,7 +264,7 @@ namespace Lakeside
         void Preview(DateTime date)
         {
             preview=date;
-            Paint(Almanac.Today(date,Settings.South));
+            Paint(Almanac.Today(date,Almanac.SystemSouth()));
             Lighting();
         }
 
@@ -413,7 +408,6 @@ namespace Lakeside
             sound.IsChecked=Settings.Sound;
             Find<CheckBox>("VerseSwitch").IsChecked=Settings.Verse;
             Find<CheckBox>("Eco").IsChecked=Settings.Eco;
-            Find<CheckBox>("South").IsChecked=Settings.South;
             Find<StackPanel>("VerseRow").Visibility=Settings.Verse?Visibility.Visible:Visibility.Hidden;
             MarkModes("LightModes",Settings.Light);
             MarkModes("WeatherModes",Settings.Weather);
@@ -444,13 +438,13 @@ namespace Lakeside
 
         internal void Step(int dir) { Open(false); Year.Move(dir); ApplyScene(); }
         internal void Tour() { Select(Year.Current,Year.Display==Mode.Tour?Mode.Manual:Mode.Tour); }
-        internal void Automatic(DateTime d) { Select(Almanac.Today(d,Settings.South),Mode.Calendar); }
+        internal void Automatic(DateTime d) { Select(Almanac.Today(d,Almanac.SystemSouth()),Mode.Calendar); }
 
         internal void Tick(DateTime now,double delta,bool draw=true)
         {
             if(!preview.HasValue)
             {
-                Year.Tick(now,delta,Settings.South);
+                Year.Tick(now,delta,Almanac.SystemSouth());
                 if(Year.Current!=shown || Year.Display!=mode) ApplyScene();
             }
             UpdateClock(now);
@@ -532,7 +526,7 @@ namespace Lakeside
                 seal.Text=Almanac.Seals[index];
                 var badge=(Border)seal.Parent;
                 var verse=Find<TextBlock>("Verse");
-                verse.Text=T(Almanac.Verses[index]);
+                verse.Text=T(Almanac.HolidayVerse(preview.HasValue?preview.Value:DateTime.Now) ?? Almanac.Verses[index]);
                 if(!Lang.Chinese)
                 {
                     badge.Visibility=Visibility.Collapsed;

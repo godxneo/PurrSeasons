@@ -61,7 +61,7 @@ namespace Lakeside
         {
             double hour=Hour(date,p.Light);
             picture=scene;
-            DateTime seasonalDate=p.South?date.AddMonths(date.Month>6?-6:6):date;
+            DateTime seasonalDate=Almanac.SystemSouth()?date.AddMonths(date.Month>6?-6:6):date;
             weather=Weather(seasonalDate,scene,p.Weather);
             Night=1-Smooth((hour-4.8)/1.55)+Smooth((hour-18.2)/1.65);
             shading=hour;

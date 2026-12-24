@@ -1,6 +1,6 @@
 # 猫见四季 1.3.1 · Windows 验收
 
-2026-12-23 · [交付程序](../../deliveries/season-window-1.3.1/猫见四季.exe) · [发行压缩包](../../deliveries/PurrSeasons-1.3.1-Windows.zip) · [宣传资料](../press/README.md)
+2026-12-23 · 交付程序 · 发行压缩包 · 宣传资料
 
 选用 B 款「看落日」。简中和繁中显示猫见四季、貓見四季，英语、日语、韩语和西班牙语界面显示 PurrSeasons。延用原配置、歌单、登录启动项标识和 1.3 单实例信号。启用过登录启动时，先在旧版关闭此项，退出旧版，再在新版手动开启。更名前备份保存在 handover/before-purrseasons-1.3.1。
 
